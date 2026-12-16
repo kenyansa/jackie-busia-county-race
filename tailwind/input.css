@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  section[id] { @apply scroll-mt-[72px]; }
+  :focus-visible { @apply outline outline-[3px] outline-offset-2 outline-teal; }
+  .on-dark :focus-visible { @apply outline-gold; }
+  .on-paper :focus-visible { @apply outline-teal; }
+  summary::-webkit-details-marker { display: none; }
+}
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8; }
+  .title { @apply font-display text-[2.25rem] leading-[1.12] text-balance sm:text-5xl sm:leading-[1.1] lg:text-[3.5rem] lg:leading-[1.08]; }
+  .lead { @apply text-lg leading-relaxed sm:text-xl sm:leading-relaxed; }
+  .btn { @apply inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-md px-7 py-3 text-center font-bold transition-colors duration-200; }
+  .btn-navy { @apply btn bg-navy text-white hover:bg-teal; }
+  .btn-gold { @apply btn bg-gold text-navy-deep hover:bg-gold-soft; }
+  .btn-line { @apply btn border border-navy/40 text-navy hover:border-navy hover:bg-navy hover:text-white; }
+  .icon { @apply h-6 w-6 shrink-0; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .navlink { @apply relative py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-200 hover:after:scale-x-100; }
+  .navlink[aria-current] { @apply after:scale-x-100; }
+  .label { @apply block font-bold text-navy; }
+  .opt { @apply font-normal text-slate-600; }
+  .field { @apply mt-2 block min-h-[52px] w-full rounded-md border border-slate-400 bg-white px-4 py-3 text-base text-navy transition-colors placeholder:text-slate-500 hover:border-navy focus:border-teal disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100 disabled:text-slate-600 disabled:opacity-100; }
+  select.field { @apply appearance-none bg-no-repeat pr-11; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1f3a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-position: right .9rem center; background-size: 1.2rem; }
+  .choice { @apply flex min-h-[56px] cursor-pointer items-center gap-2.5 rounded-md border border-slate-400 px-3.5 py-3 text-base font-bold text-navy transition-colors hover:border-navy; }
+  .choice:has(:checked) { @apply border-teal bg-teal-tint ring-1 ring-teal; }
+  .portrait { --fade: linear-gradient(transparent, #000 7%); -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+}
+/* Only the plain backdrop fades: her hair and shoulders sit inside these edges */
+@media (min-width: 768px) {
+  .portrait { --fade: linear-gradient(transparent, #000 7%), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: no-preference) { .rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) backwards; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  * { transition: none !important; }
+}

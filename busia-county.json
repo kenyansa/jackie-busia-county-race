@@ -1,0 +1,84 @@
+{
+  "county_code": "040",
+  "county_name": "Busia",
+  "capital": "Busia",
+  "constituencies": [
+    {
+      "code": "225",
+      "name": "Teso North",
+      "wards": [
+        "Malaba Central",
+        "Malaba North",
+        "Ang'urai South",
+        "Ang'urai North",
+        "Ang'urai East",
+        "Malaba South"
+      ]
+    },
+    {
+      "code": "226",
+      "name": "Teso South",
+      "wards": [
+        "Ang'orom",
+        "Chakol South",
+        "Chakol North",
+        "Amukura West",
+        "Amukura East",
+        "Amukura Central"
+      ]
+    },
+    {
+      "code": "227",
+      "name": "Nambale",
+      "wards": [
+        "Nambale Township",
+        "Bukhayo North/Walatsi",
+        "Bukhayo East",
+        "Bukhayo Central"
+      ]
+    },
+    {
+      "code": "228",
+      "name": "Matayos",
+      "wards": [
+        "Bukhayo West",
+        "Mayenje",
+        "Matayos South",
+        "Busibwabo",
+        "Burumba"
+      ]
+    },
+    {
+      "code": "229",
+      "name": "Butula",
+      "wards": [
+        "Marachi West",
+        "Kingandole",
+        "Marachi Central",
+        "Marachi East",
+        "Marachi North",
+        "Elugulu"
+      ]
+    },
+    {
+      "code": "230",
+      "name": "Funyula",
+      "wards": [
+        "Namboboto Nambuku",
+        "Nangina",
+        "Ageng'a Nanguba",
+        "Bwiri"
+      ]
+    },
+    {
+      "code": "231",
+      "name": "Budalangi",
+      "wards": [
+        "Bunyala Central",
+        "Bunyala North",
+        "Bunyala West",
+        "Bunyala South"
+      ]
+    }
+  ]
+}
