@@ -2631,6 +2631,12 @@
      Someone must open it and confirm before any sign-ups are delivered. */
         const FORM_ENDPOINT = 'https://formsubmit.co/ajax/jacklineowala21@gmail.com';
         const CAMPAIGN_EMAIL = 'jacklineowala21@gmail.com';
+        /* WEB3FORMS_KEY: paste a free access key from web3forms.com here to send through Web3Forms instead.
+     Create the key with the campaign email: messages go to the address the key belongs to.
+     The key is meant to be public. While this is empty, FORM_ENDPOINT above is used. */
+        const WEB3FORMS_KEY = '';
+        const SLOW_AFTER = 8000; // offer email and WhatsApp while still trying
+        const GIVE_UP_AFTER = 60000;
 
         // Draft local notes: have the campaign team confirm each one before launch.
         const FOCUS = {
@@ -2823,12 +2829,36 @@
           send.disabled = true;
           send.textContent = 'Sending…';
           statusBox.classList.add('hidden');
+          const { _subject, _template, ...details } = entry;
+          const payload = WEB3FORMS_KEY
+            ? {
+                access_key: WEB3FORMS_KEY,
+                subject: _subject,
+                from_name: 'Campaign website',
+                ...details,
+              }
+            : entry;
+          const giveUp = new AbortController();
+          const slowTimer = setTimeout(
+            () =>
+              offerOtherWays(
+                'This is taking longer than usual. We are still trying, so please keep this page open. If you cannot wait:',
+                entry
+              ),
+            SLOW_AFTER
+          );
+          const giveUpTimer = setTimeout(() => giveUp.abort(), GIVE_UP_AFTER);
           try {
-            const res = await fetch(FORM_ENDPOINT, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-              body: JSON.stringify(entry),
-            });
+            // Sent as ordinary form data, not JSON: JSON makes the browser ask permission with an extra request first
+            const res = await fetch(
+              WEB3FORMS_KEY ? 'https://api.web3forms.com/submit' : FORM_ENDPOINT,
+              {
+                method: 'POST',
+                headers: { Accept: 'application/json' },
+                body: new URLSearchParams(payload),
+                signal: giveUp.signal,
+              }
+            );
             const reply = await res.json();
             if (!res.ok || String(reply.success) !== 'true') throw new Error(reply.message);
             $('thanksText').textContent =
@@ -2836,14 +2866,22 @@
             form.reset();
             fillWards();
             updateMessage();
+            statusBox.classList.add('hidden');
             form.classList.add('hidden');
             $('thanks').classList.remove('hidden');
             $('thanks').focus({ preventScroll: true });
             $('thanks').scrollIntoView({ block: 'center' });
           } catch {
             send.textContent = label;
-            offerOtherWays('Sorry, that did not go through. Your details are still here.', entry);
+            offerOtherWays(
+              giveUp.signal.aborted
+                ? 'We could not confirm that your message arrived. Your details are still here.'
+                : 'Sorry, that did not go through. Your details are still here.',
+              entry
+            );
           } finally {
+            clearTimeout(slowTimer);
+            clearTimeout(giveUpTimer);
             send.disabled = false;
           }
         });
